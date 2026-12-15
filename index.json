@@ -1,0 +1,14 @@
+{
+    "recipes": {
+        "ostrel-php/eyrie": [
+            "0.2"
+        ]
+    },
+    "branch": "main",
+    "is_contrib": false,
+    "_links": {
+        "repository": "github.com/Ostrel-php/eyrie-recipes",
+        "origin_template": "{package}:{version}@github.com/Ostrel-php/eyrie-recipes:main",
+        "recipe_template": "https://api.github.com/repos/Ostrel-php/eyrie-recipes/contents/{package_dotted}.{version}.json"
+    }
+}
