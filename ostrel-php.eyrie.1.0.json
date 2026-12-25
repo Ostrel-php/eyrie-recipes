@@ -1,0 +1,55 @@
+{
+    "manifests": {
+        "ostrel-php/eyrie": {
+            "manifest": {
+                "bundles": {
+                    "Eyrie\\Bridge\\Symfony\\EyrieBundle": [
+                        "all"
+                    ]
+                },
+                "copy-from-recipe": {
+                    "config/": "%CONFIG_DIR%/"
+                },
+                "env": {
+                    "#1": "Eyrie connects to the database of DATABASE_URL: PostgreSQL, MySQL, MariaDB or SQLite. Define it, unless another package already does:",
+                    "#2": "DATABASE_URL=\"postgresql://app:!ChangeMe!@127.0.0.1:5432/app\""
+                }
+            },
+            "files": {
+                "config/packages/eyrie.yaml": {
+                    "contents": [
+                        "# Eyrie configuration. Commented options show their default value:",
+                        "# uncomment one only to change it. Full reference: bin/console config:dump-reference eyrie",
+                        "eyrie:",
+                        "    # Connection URL: postgresql://, mysql://, mariadb:// or sqlite:///. Its query string is ignored,",
+                        "    # apart from a serverVersion naming MariaDB",
+                        "    url: '%env(resolve:DATABASE_URL)%'",
+                        "",
+                        "    # On php-fpm, keeps the connection of each process for its next requests: opening one takes a few milliseconds.",
+                        "    # The database then holds one connection for each process, within its maximum number of connections",
+                        "    # persistent: false",
+                        "",
+                        "    # Directories or files holding the entities, and the queries translated when the cache is warmed up",
+                        "    # paths: ['%kernel.project_dir%/src']",
+                        "",
+                        "    # Directory of the SQL migrations written by bin/console eyrie:migrations:generate",
+                        "    # migrations: '%kernel.project_dir%/migrations'",
+                        "",
+                        "    # Tables and columns that the migrations and the schema check leave alone, by name or pattern,",
+                        "    # such as 'messenger_*' and 'users.legacy_code'",
+                        "    # ignored_tables: []",
+                        "    # ignored_columns: []",
+                        "",
+                        "    # Directory of the functions and procedures of the database, one for each .sql file,",
+                        "    # and the ones whose removal is never proposed, by name or pattern",
+                        "    # functions: '%kernel.project_dir%/database'",
+                        "    # ignored_functions: []",
+                        ""
+                    ],
+                    "executable": false
+                }
+            },
+            "ref": "c6796680b6e96eb4226fd1c30e59e69f144c6732"
+        }
+    }
+}
